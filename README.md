@@ -6,6 +6,15 @@ Built by Claude.
 
 **[Play Bloombert](https://tzelynn.github.io/bloombert)**
 
+<p align="center">
+  <img src="docs/screenshots/home.png" width="24%" alt="Home screen with the four game modes">
+  <img src="docs/screenshots/daily.png" width="24%" alt="Daily puzzle in progress, with letters arranged in a flower">
+  <img src="docs/screenshots/timed.png" width="24%" alt="Timed puzzle with the countdown running">
+  <img src="docs/screenshots/stats.png" width="24%" alt="Garden stats showing the last seven days">
+</p>
+
+Plays on phones, tablets and laptops. On wider screens the flower sits beside your progress and found words, and you can type with your keyboard.
+
 ## Game modes
 
 From the home screen you can pick:

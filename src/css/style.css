@@ -472,10 +472,13 @@ body {
   min-height: 0;
 }
 
+/* --flower is the overall diameter; every tile dimension derives from it, so
+   breakpoints only need to set that one variable. */
 .flower-grid {
+  --flower: 280px;
   position: relative;
-  width: 280px;
-  height: 280px;
+  width: var(--flower);
+  height: var(--flower);
   margin: 0 auto;
   flex-shrink: 1;
 }
@@ -499,7 +502,7 @@ body {
 
 .hex-letter {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: calc(var(--flower) * 0.0786);
   font-weight: 600;
   color: var(--charcoal);
   pointer-events: none;
@@ -507,8 +510,8 @@ body {
 
 /* Center (pistil) — circle */
 .flower-center {
-  width: 84px;
-  height: 84px;
+  width: calc(var(--flower) * 0.3);
+  height: calc(var(--flower) * 0.3);
   border-radius: 50%;
   top: 50%;
   left: 50%;
@@ -525,9 +528,9 @@ body {
 /* Petals — elliptical, positioned radially */
 .flower-petal {
   --petal-angle: 0deg;
-  --petal-dist: 88px;
-  width: 68px;
-  height: 84px;
+  --petal-dist: calc(var(--flower) * 0.3143);
+  width: calc(var(--flower) * 0.2429);
+  height: calc(var(--flower) * 0.3);
   border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
   top: 50%;
   left: 50%;
@@ -557,9 +560,7 @@ body {
 
 /* Shuffle animation — petals collapse to center, then spread back out */
 @keyframes shuffle-collapse {
-  0%   { --petal-dist: 88px; opacity: 1; }
-  45%  { --petal-dist: 0px;  opacity: 0.5; }
-  100% { --petal-dist: 88px; opacity: 1; }
+  45% { --petal-dist: 0px; opacity: 0.5; }
 }
 .flower-petal.shuffling {
   animation: shuffle-collapse 0.35s ease-in-out;
@@ -1445,58 +1446,25 @@ body {
   }
 
   .flower-grid {
-    width: 248px;
-    height: 248px;
-  }
-
-  .flower-center {
-    width: 74px;
-    height: 74px;
-  }
-
-  .flower-petal {
-    --petal-dist: 78px;
-    width: 60px;
-    height: 74px;
-  }
-
-  .hex-letter {
-    font-size: 20px;
+    --flower: 248px;
   }
 }
 
-/* Desktop */
+/* Tablets and half-width windows — still one column, just roomier */
 @media (min-width: 640px) {
-  body {
-    overflow-y: auto;
-  }
-
   .flower-grid {
-    width: 340px;
-    height: 340px;
-  }
-
-  .flower-center {
-    width: 100px;
-    height: 100px;
-  }
-
-  .flower-petal {
-    --petal-dist: 106px;
-    width: 80px;
-    height: 100px;
-  }
-
-  .hex-letter {
-    font-size: 26px;
+    --flower: clamp(248px, 100dvh - 400px, 400px);
   }
 
   .game-container {
-    padding: 0 24px 40px;
+    max-width: 560px;
+    padding: 0 24px;
     height: auto;
+    min-height: 100dvh;
   }
 
   .modal-card {
+    max-width: 460px;
     min-height: 200px;
   }
 }
@@ -2083,12 +2051,12 @@ body {
  * ============================================================ */
 
 .countdown-overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(253, 250, 245, 0.88);
+  background: rgba(246, 237, 220, 0.88);
   z-index: 50;
   pointer-events: none;
 }
@@ -2118,14 +2086,14 @@ body {
 
 /* Cold-load overlay (shown only while a puzzle is generated off the render path) */
 .puzzle-loading-overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: rgba(253, 250, 245, 0.94);
+  background: rgba(246, 237, 220, 0.94);
   z-index: 55;
   animation: timed-start-fade-in 0.2s ease-out;
 }
@@ -2156,12 +2124,12 @@ body {
 
 /* Timed-mode start overlay */
 .timed-start-overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(253, 250, 245, 0.94);
+  background: rgba(246, 237, 220, 0.94);
   z-index: 60;
   padding: 20px;
   animation: timed-start-fade-in 0.25s ease-out;
@@ -2394,4 +2362,170 @@ body {
 /* Reduced motion: show the open flower, no movement */
 @media (prefers-reduced-motion: reduce) {
   .app-loader-petal { animation: none; transform: rotate(var(--a)) translateY(-15px) scale(1); }
+}
+
+/* ============================================================
+ * Laptop / desktop layout
+ * Kept last so it overrides the base rules above. Phones and
+ * tablets (< 900px wide) never match.
+ * ============================================================ */
+@media (min-width: 900px) {
+  /* Background blobs grow with the window */
+  .bg-blooms .blob { filter: blur(70px); }
+  .bg-blooms .blob-1 { width: 44vw; height: 44vw; left: -12vw; top: -14vw; }
+  .bg-blooms .blob-2 { width: 36vw; height: 34vw; right: -10vw; }
+  .bg-blooms .blob-3 { width: 28vw; height: 28vw; bottom: -12vw; }
+
+  /* --- Home: wide hero, 2x2 menu --- */
+  #screen-home {
+    align-items: center;
+    padding: 32px 40px;
+  }
+  .home-frame {
+    max-width: 860px;
+    gap: 28px;
+  }
+  .home-topbar { font-size: 13px; }
+  .home-wordmark { font-size: clamp(84px, 9vw, 120px); }
+  .home-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .home-menu-card {
+    padding: 22px;
+    gap: 18px;
+  }
+  .home-menu-icon {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+  }
+  .home-menu-icon i { font-size: 30px; }
+  .home-menu-title { font-size: 19px; }
+  .home-menu-sub { font-size: 14px; }
+
+  /* --- Game: flower on the left, progress + found words on the right --- */
+  #screen-game {
+    display: grid;
+    align-content: center;
+    min-height: 100dvh;
+  }
+  .game-container {
+    width: 100%;
+    max-width: 1080px;
+    padding: 0 40px 28px;
+    /* Fill a laptop window, but stay a centred board on tall monitors */
+    height: min(100dvh, 900px);
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "header  header"
+      "input   rank"
+      "flower  found"
+      "actions found";
+    column-gap: 48px;
+  }
+
+  .game-header {
+    grid-area: header;
+    padding: 18px 0;
+  }
+  .logo { font-size: 30px; }
+  .logo-flower { font-size: 24px; }
+  .header-meta { gap: 6px; }
+  .icon-btn { width: 42px; height: 42px; }
+  .icon-btn svg { width: 22px; height: 22px; }
+
+  .rank-section,
+  .found-section {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--home-line);
+    border-radius: 20px;
+    padding: 18px 20px;
+  }
+  .rank-section { grid-area: rank; }
+  .rank-emoji { font-size: 26px; }
+  .rank-name { font-size: 22px; }
+  .progress-bar-track { height: 10px; margin-bottom: 10px; }
+
+  .found-section {
+    grid-area: found;
+    margin-top: 16px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .found-count-row {
+    order: -1;
+    margin: 0 0 12px;
+  }
+  .found-count { font-size: 15px; }
+  .score-display { font-size: 22px; }
+  .score-float { z-index: 1; }
+  .found-words-list {
+    flex: 1;
+    min-height: 0;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+    overflow: hidden auto;
+  }
+  .word-pill { font-size: 14px; }
+
+  .input-display {
+    grid-area: input;
+    height: auto;
+    align-self: end;
+  }
+  .input-text { font-size: 36px; }
+  .input-caret { height: 36px; }
+
+  .hex-grid-section { grid-area: flower; }
+  .flower-grid {
+    --flower: clamp(270px, min(100dvh - 310px, 44vw), 520px);
+  }
+
+  .action-buttons {
+    grid-area: actions;
+    gap: 16px;
+    margin-top: 0;
+    padding: 8px 0 0;
+  }
+  .action-btn {
+    padding: 12px 26px;
+    font-size: 16px;
+  }
+
+  /* Sits just above the typed word, centred on the flower column */
+  .toast {
+    grid-area: input;
+    position: absolute;
+    top: 0;
+    bottom: auto;
+  }
+
+  .timed-start-card {
+    max-width: 440px;
+    padding: 40px 36px;
+  }
+  .countdown-number { font-size: 160px; }
+
+  /* --- Yesterday's solution --- */
+  .yesterday-container {
+    max-width: 960px;
+    padding: 0 40px 48px;
+  }
+  .yesterday-header { padding: 18px 0; }
+  .yesterday-title { font-size: 34px; }
+  .letter-row { gap: 10px; }
+  .letter-tile {
+    width: 64px;
+    height: 64px;
+    font-size: 28px;
+  }
+  #yesterday-words-list { columns: 5; }
+  #yesterday-words-list li { font-size: 15px; }
 }
