@@ -60,6 +60,15 @@ Caveat: `showScreen()` closes any currently open modal as part of screen-switch 
 - Custom events dispatched on `document`: `Bloombert:success`, `Bloombert:error`, `Bloombert:bloom`, `Bloombert:rankup`.
 - Share flow: header share button and stats modal "Share Results" both close stats modal → open share modal with formatted text preview → user clicks "Copy to Clipboard" → inline button feedback ("✅ Copied!"). Uses Clipboard API with `execCommand('copy')` fallback. The timed-end modal also has a "Share Results" button that follows the same flow with `mode='timed'` passed to `formatShareText`.
 
+## Responsive layout
+
+CSS-only; the DOM is the same at every size.
+
+- Base rules are the phone layout. `min-width: 640px` is a roomier single column (tablets, half-width windows). `min-width: 900px` is the laptop layout, kept in one block at the **end** of `style.css` so it overrides everything above: 2x2 home menu, and a `.game-container` grid with the flower on the left and rank + found words (wrapped, scrolling) on the right.
+- Flower size is set only through `--flower` (diameter) on `.flower-grid`; tile sizes, petal distance and letter size are derived from it. Don't set tile dimensions in breakpoints.
+- `#puzzle-loading-overlay`, `#countdown-overlay` and `#timed-start-overlay` live inside `.game-container` but are `position: fixed` so they cover the viewport. Don't put `transform`/`filter` on `.game-container` or `.screen`, as that would confine them again.
+- README screenshots live in `docs/screenshots/` (390x844 viewport at 2x).
+
 ## Timed mode
 
 3-minute time-attack variant. Constants in `app.js`: `TIMED_DURATION_MS=180000`, `TIMER_WARNING_MS=30000` (last 30s switches `#timer-display` to `.timer-warning`), `TIMER_TICK_MS=250`.
